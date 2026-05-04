@@ -1,12 +1,16 @@
-import React from 'react'
+import { AppContext } from './AppContext.jsx'
+import React, { useContext } from 'react';
 
-function MoviesList() {
+function MoviesList({ moviesList }) {
+
+    const { setMovieDetails } = useContext(AppContext);
+
     return (
         <div>
             <div class='bg-gray-600 border-white border-y-4 flex justify-around'>
-                <div class='text-white font-bold w-25 h-25 bg-blue-400 p-2'>movie 1</div>
-                <div class='text-white font-bold w-25 h-25 bg-blue-400 p-2'>movie 2</div>
-                <div class='text-white font-bold w-25 h-25 bg-blue-400 p-2'>movie 3</div>
+                {moviesList.slice(0, 3).map((item, index) => (
+                    <div onClick={() => setMovieDetails(item)} key={index} class='text-white font-bold w-25 h-25 bg-blue-400 p-2'>{item.name}</div>
+                ))}
             </div>
         </div>
     )
